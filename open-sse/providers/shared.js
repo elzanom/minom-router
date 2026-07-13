@@ -54,12 +54,24 @@ export const KIMI_CODING_BASE_URL = "https://api.kimi.com/coding/v1/messages";
 export const OPENAI_COMPAT_BASE = "https://api.openai.com/v1";
 export const ANTHROPIC_COMPAT_BASE = "https://api.anthropic.com/v1";
 
-// Official Antigravity IDE Desktop 2.1.1 fingerprint captured from macOS arm64.
-// Keep this static even when 9router runs on Linux: the provider profile is
-// intentionally matching the IDE client, not the server host.
+// Official Antigravity IDE Desktop 2.1.1 fingerprint.
+// The real IDE advertises its host platform/arch, so we mirror the actual host
+// (win32→windows, x64→amd64) to match the client Google's backend expects.
+// A static UA that contradicts Client-Metadata's platform enum is itself a
+// fingerprint mismatch → 403 CONSUMER_INVALID on streamGenerateContent.
 export const ANTIGRAVITY_IDE_VERSION = "2.1.1";
 export const ANTIGRAVITY_IDE_BASE_URL = "https://cloudcode-pa.googleapis.com";
-export const ANTIGRAVITY_IDE_USER_AGENT = `antigravity/ide/${ANTIGRAVITY_IDE_VERSION} darwin/arm64`;
+
+// Map Node.js os identifiers to the platform/arch strings the real IDE sends.
+function mapIdePlatform(p) {
+  if (p === "win32") return "windows";
+  return p; // darwin, linux, …
+}
+function mapIdeArch(a) {
+  if (a === "x64") return "amd64";
+  return a; // arm64, …
+}
+export const ANTIGRAVITY_IDE_USER_AGENT = `antigravity/ide/${ANTIGRAVITY_IDE_VERSION} ${mapIdePlatform(platform())}/${mapIdeArch(arch())}`;
 
 // Antigravity OAuth client credentials (public CLI client — duplicated in usage.js + src/lib/oauth)
 export const ANTIGRAVITY_OAUTH_CLIENT = {

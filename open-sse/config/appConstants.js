@@ -139,11 +139,13 @@ export const CLOUD_CODE_API = {
   onboardUser: "https://cloudcode-pa.googleapis.com/v1internal:onboardUser",
 };
 
+// Load Code Assist / onboardUser request headers — must match the real Antigravity
+// IDE fingerprint. No X-Goog-Api-Client / Client-Metadata header: those advertise the
+// Cloud Shell Editor client, which Google silently downgrades → empty project → 403
+// CONSUMER_INVALID. The IDE identity travels in the body (LOAD_CODE_ASSIST_METADATA).
 export const LOAD_CODE_ASSIST_HEADERS = {
   "Content-Type": "application/json",
-  "User-Agent": "google-api-nodejs-client/9.15.1",
-  "X-Goog-Api-Client": "google-cloud-sdk vscode_cloudshelleditor/0.1",
-  "Client-Metadata": JSON.stringify({ ideType: IDE_TYPE.ANTIGRAVITY, platform: getPlatformEnum(), pluginType: PLUGIN_TYPE.GEMINI }),
+  "User-Agent": getPlatformUserAgent(),
 };
 
 export const LOAD_CODE_ASSIST_METADATA = {

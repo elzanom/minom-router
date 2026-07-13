@@ -81,12 +81,12 @@ export class AntigravityService {
    * Get common headers for Antigravity API calls
    */
   getApiHeaders(accessToken) {
+    // No X-Goog-Api-Client / Client-Metadata: those advertise the Cloud Shell
+    // Editor client → 403 CONSUMER_INVALID. IDE identity travels in body metadata.
     return {
       "Authorization": `Bearer ${accessToken}`,
       "Content-Type": "application/json",
       "User-Agent": this.config.loadCodeAssistUserAgent,
-      "X-Goog-Api-Client": this.config.loadCodeAssistApiClient,
-      "Client-Metadata": this.config.loadCodeAssistClientMetadata,
     };
   }
 
